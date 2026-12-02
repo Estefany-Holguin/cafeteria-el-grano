@@ -40,6 +40,16 @@ public class ProductoController {
         return servicio.stockBajo().stream().map(ProductoRespuesta::de).toList();
     }
 
+    @GetMapping("/rango")
+    public List<ProductoRespuesta> rango(@RequestParam int min, @RequestParam int max) {
+        return servicio.rango(min, max).stream().map(ProductoRespuesta::de).toList();
+    }
+
+    @GetMapping("/resumen")
+    public ResumenInventario resumen() {
+        return servicio.resumen();
+    }
+
     @PostMapping
     public ResponseEntity<ProductoRespuesta> crear(@Valid @RequestBody NuevoProducto datos) {
         Producto creado = servicio.crear(datos);

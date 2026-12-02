@@ -39,6 +39,17 @@ public class ProductoService {
         return productos.conStockBajo(config.stockMinimo());
     }
 
+    public List<Producto> rango(int min, int max) {
+        if (min > max) {
+            throw new IllegalArgumentException("El precio mínimo no puede ser mayor que el máximo");
+        }
+        return productos.findByPrecioBetweenOrderByPrecioAsc(min, max);
+    }
+
+    public ResumenInventario resumen() {
+        return ResumenInventario.de(productos.findAll());
+    }
+
     @Transactional
     public Producto crear(NuevoProducto datos) {
         if (productos.existsByNombreIgnoreCase(datos.nombre().trim())) {

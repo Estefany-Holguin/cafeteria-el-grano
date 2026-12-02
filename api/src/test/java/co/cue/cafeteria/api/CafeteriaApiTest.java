@@ -143,4 +143,20 @@ class CafeteriaApiTest {
         cliente.get().uri("/api/productos/{id}", sinVentas).exchange()
                 .expectStatus().isNotFound();
     }
+
+    @Test
+    void rangoDePreciosDevuelveOpcionesEnOrden() {
+        cliente.get().uri("/api/productos/rango?min=3500&max=3500").exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$[0].nombre").isEqualTo("Café americano");
+    }
+
+    @Test
+    void resumenDelInventarioTieneAlMenosSeisProductos() {
+        cliente.get().uri("/api/productos/resumen").exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.productos").value(Integer.class, n -> assertThat(n).isGreaterThanOrEqualTo(6));
+    }
 }
