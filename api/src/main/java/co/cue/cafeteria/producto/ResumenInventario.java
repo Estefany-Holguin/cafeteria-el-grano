@@ -2,7 +2,7 @@ package co.cue.cafeteria.producto;
 
 import java.util.List;
 
-/** Resumen agregado del inventario actual. */
+/** Resumen agregado del inventario actual (I3). */
 public record ResumenInventario(int productos, int unidades, long valorInventario, int agotados) {
 
     public static ResumenInventario de(List<Producto> lista) {
