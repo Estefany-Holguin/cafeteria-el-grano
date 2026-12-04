@@ -145,6 +145,7 @@ class CafeteriaApiTest {
     }
 
     @Test
+    // Pruebas de API para I1 e I3 (I6)
     void rangoDePreciosDevuelveOpcionesEnOrden() {
         cliente.get().uri("/api/productos/rango?min=3500&max=3500").exchange()
                 .expectStatus().isOk()
