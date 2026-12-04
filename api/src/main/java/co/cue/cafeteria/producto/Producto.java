@@ -69,6 +69,7 @@ public class Producto {
         }
         stock -= cantidad;
         int total = cantidad * precio;
+        // Descuento del 10 % desde 10 unidades (I2)
         if (cantidad >= 10) {
             total -= total / 10;
         }
