@@ -21,6 +21,7 @@ class VentaTransaccionTest {
     private ProductoRepository productos;
 
     @Test
+    /** Verifica la transacción real de VentaService.vender sin @Transactional en la prueba. */
     void laVentaQuedaGuardadaEnLaBaseDeDatos() {
         Producto jugo = productos.findAll().stream()
                 .filter(p -> p.getNombre().equals("Jugo de mora"))
