@@ -10,6 +10,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     /** Consulta derivada: Spring Data la arma a partir del nombre del método. */
     List<Producto> findByCategoriaOrderByNombre(Categoria categoria);
 
+    /** Productos cuyo precio está entre min y max (I1). */
     List<Producto> findByPrecioBetweenOrderByPrecioAsc(int min, int max);
 
     boolean existsByNombreIgnoreCase(String nombre);
